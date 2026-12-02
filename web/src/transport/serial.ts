@@ -17,6 +17,8 @@ export class SerialSource implements Source {
   async open(onLine: (line: string) => void, onClose: (err?: unknown) => void): Promise<void> {
     this.port = await navigator.serial.requestPort();
     await this.port.open({ baudRate: this.baudRate });
+    // The kit's J-Link CDC bridge drops bytes written right after the port opens: let it settle first.
+    await new Promise((r) => setTimeout(r, 400));
     this.closing = false;
     this.done = this.readLoop(onLine).then(
       () => onClose(),
