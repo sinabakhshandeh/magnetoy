@@ -2,18 +2,31 @@ import type { Theme } from './theme';
 
 const TRAIL = 150;
 
+/** Anything that can show the live field vector (3D WebGL scene, or this 2D canvas fallback). */
+export interface VectorDisplay {
+  push(x: number, y: number, z: number): void;
+  clear(): void;
+  /** Called every animation frame; redraws only when something changed. */
+  draw(): void;
+  setTheme(t: Theme): void;
+  resetView(): void;
+}
+
 /**
- * Lightweight 3D view of the field vector on a 2D canvas (no WebGL / three.js).
+ * Fallback 3D-ish view of the field vector on a 2D canvas, for browsers without WebGL.
  * Drag to rotate. Shows the B arrow, its shadow on the XY plane, and a fading trail.
  */
-export class VectorView {
+export class VectorView implements VectorDisplay {
   private ctx: CanvasRenderingContext2D;
   private yaw = -0.6;
   private pitch = 0.45;
   private trail: [number, number, number][] = [];
   private dirty = true;
+  private readonly canvas: HTMLCanvasElement;
 
-  constructor(private readonly canvas: HTMLCanvasElement, private theme: Theme) {
+  constructor(host: HTMLElement, private theme: Theme) {
+    const canvas = (this.canvas = document.createElement('canvas'));
+    host.append(canvas);
     this.ctx = canvas.getContext('2d')!;
     let drag: { x: number; y: number } | null = null;
     canvas.addEventListener('pointerdown', (e) => {
@@ -33,6 +46,12 @@ export class VectorView {
 
   setTheme(t: Theme): void {
     this.theme = t;
+    this.dirty = true;
+  }
+
+  resetView(): void {
+    this.yaw = -0.6;
+    this.pitch = 0.45;
     this.dirty = true;
   }
 

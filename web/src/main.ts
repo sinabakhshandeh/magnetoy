@@ -6,7 +6,7 @@ import { parseLine } from './proc/parse';
 import { Processor, type Derived } from './proc/process';
 import { Ring } from './proc/ring';
 import { LiveChart, type SeriesDef } from './ui/chart';
-import { VectorView } from './ui/vector';
+import { VectorView, type VectorDisplay } from './ui/vector';
 import { readTheme, onThemeChange, type Theme } from './ui/theme';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -39,7 +39,17 @@ const angleSeries = (t: Theme): SeriesDef[] => [
 ];
 const fieldChart = new LiveChart($('chart-field'), 'mT', fieldSeries(theme), theme);
 const angleChart = new LiveChart($('chart-angle'), 'degrees', angleSeries(theme), theme, [-180, 180]);
-const vector = new VectorView($<HTMLCanvasElement>('vector'), theme);
+
+// 3D view: three.js is loaded on demand (separate chunk). Without WebGL, fall back to the 2D canvas view.
+const vectorHost = $('vector');
+let vector: VectorDisplay = { push() {}, clear() {}, draw() {}, setTheme() {}, resetView() {} };
+import('./ui/scene3d')
+  .then(({ Scene3D }) => (vector = new Scene3D(vectorHost, theme)))
+  .catch((e) => {
+    vectorHost.replaceChildren();
+    vector = new VectorView(vectorHost, theme);
+    log(`3D view unavailable (${(e as Error).message}), using 2D view`, true);
+  });
 
 onThemeChange(() => {
   theme = readTheme();
@@ -149,6 +159,11 @@ $('btn-unzero').onclick = () => {
   proc.clearZero();
   vector.clear();
   log('zero offset cleared');
+};
+$('btn-view-reset').onclick = () => vector.resetView();
+$('btn-fullscreen').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else $('vector-panel').requestFullscreen();
 };
 $('btn-pause').onclick = (e) => {
   paused = !paused;

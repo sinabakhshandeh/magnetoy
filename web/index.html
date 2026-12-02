@@ -53,9 +53,13 @@
       <h2>Magnetic field</h2>
       <div id="chart-field" class="chart"></div>
     </div>
-    <div class="panel">
-      <h2>Field vector</h2>
-      <canvas id="vector"></canvas>
+    <div class="panel" id="vector-panel">
+      <div class="panel-head">
+        <h2>Field vector (3D)</h2>
+        <button id="btn-view-reset" class="small" title="Reset camera">Reset view</button>
+        <button id="btn-fullscreen" class="small" title="Fullscreen">⛶</button>
+      </div>
+      <div id="vector"></div>
     </div>
     <div class="panel wide">
       <h2>Direction</h2>
