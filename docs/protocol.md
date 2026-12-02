@@ -39,6 +39,13 @@ Commands are case-insensitive and newline-terminated.
 
 ## Throughput
 
-One sample line is about 30 bytes. 115200 baud carries about 11.5 kB/s, which gives a ceiling of **roughly 380 samples/s**.
-If you request 500 Hz, the firmware resyncs rather than queueing, so the real rate settles below that. The web UI shows the measured rate.
-To go faster, a future `proto=2` could use binary frames (COBS + CRC) and a higher baud rate.
+One sample line is about 30 bytes. 115200 baud carries about 11.5 kB/s, which gives a link ceiling of roughly 380 samples/s.
+
+**Measured on real hardware (XMC1100 2GO, fw 0.1.0): about 100 samples/s maximum.** The limit is the sensor read
+(`getMagneticFieldAndTemperature`, about 10 ms), not the serial link. Requesting a higher `RATE` is accepted, but the firmware
+resyncs rather than queueing, so the output stays near 100 Hz. The web UI shows the measured rate.
+To go faster: faster I²C, raw reads (`getRawMagneticField`), or a sensor power mode with a higher update rate. Past ~380 Hz,
+a future `proto=2` with binary frames (COBS + CRC) and a higher baud rate would also be needed.
+
+**Opening the port:** the kit's J-Link CDC bridge drops bytes written within about 300 ms of opening the port. Hosts should wait
+briefly before sending the first command.
