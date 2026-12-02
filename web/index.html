@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TLE493D 3D Magnetic Sensor Viewer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23338ced'/></svg>" />
+</head>
+<body>
+  <header>
+    <h1>TLE493D Viewer</h1>
+    <span id="status" class="status">Disconnected</span>
+    <div class="spacer"></div>
+    <button id="btn-connect" class="primary">Connect USB</button>
+    <button id="btn-demo">Demo</button>
+    <button id="btn-disconnect" hidden>Disconnect</button>
+  </header>
+
+  <section class="controls" aria-label="Controls">
+    <label>Rate
+      <select id="sel-rate">
+        <option>10</option><option>25</option><option>50</option>
+        <option selected>100</option><option>200</option><option>500</option>
+      </select> Hz
+    </label>
+    <label>Range
+      <select id="sel-range"><option value="FULL">Full</option><option value="SHORT">Short</option></select>
+    </label>
+    <label>Smoothing <input id="rng-smooth" type="range" min="0" max="0.98" step="0.02" value="0" /></label>
+    <button id="btn-zero" title="Treat the current field as zero (removes earth field / stray magnets)">Zero</button>
+    <button id="btn-unzero">Clear zero</button>
+    <label>Window
+      <select id="sel-window"><option>5</option><option selected>10</option><option>30</option><option>60</option></select> s
+    </label>
+    <button id="btn-pause">Pause view</button>
+    <button id="btn-rec">● Record</button>
+    <button id="btn-export" disabled>Export CSV</button>
+  </section>
+
+  <section class="tiles" aria-label="Live values">
+    <div class="tile"><span class="sw" style="background:var(--series-1)"></span><span class="k">Bx</span><span class="v" id="v-bx">–</span><span class="u">mT</span></div>
+    <div class="tile"><span class="sw" style="background:var(--series-2)"></span><span class="k">By</span><span class="v" id="v-by">–</span><span class="u">mT</span></div>
+    <div class="tile"><span class="sw" style="background:var(--series-3)"></span><span class="k">Bz</span><span class="v" id="v-bz">–</span><span class="u">mT</span></div>
+    <div class="tile"><span class="sw" style="background:var(--series-4)"></span><span class="k">|B|</span><span class="v" id="v-mag">–</span><span class="u">mT</span></div>
+    <div class="tile"><span class="sw" style="background:var(--series-5)"></span><span class="k">Azimuth</span><span class="v" id="v-az">–</span><span class="u">°</span></div>
+    <div class="tile"><span class="sw" style="background:var(--series-6)"></span><span class="k">Elevation</span><span class="v" id="v-el">–</span><span class="u">°</span></div>
+    <div class="tile"><span class="k">Temp</span><span class="v" id="v-temp">–</span><span class="u">°C</span></div>
+    <div class="tile"><span class="k">Rate</span><span class="v" id="v-rate">–</span><span class="u">Hz</span></div>
+  </section>
+
+  <main>
+    <div class="panel wide">
+      <h2>Magnetic field</h2>
+      <div id="chart-field" class="chart"></div>
+    </div>
+    <div class="panel">
+      <h2>Field vector</h2>
+      <canvas id="vector"></canvas>
+    </div>
+    <div class="panel wide">
+      <h2>Direction</h2>
+      <div id="chart-angle" class="chart"></div>
+    </div>
+    <div class="panel">
+      <h2>Device log</h2>
+      <pre id="log"></pre>
+      <form id="cmd-form"><input id="cmd" placeholder="Command, e.g. INFO" autocomplete="off" /><button>Send</button></form>
+    </div>
+  </main>
+
+  <p id="unsupported" class="note" hidden>
+    This browser has no Web Serial support. Use Chrome or Edge on desktop to connect the kit, or try <b>Demo</b>.
+  </p>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

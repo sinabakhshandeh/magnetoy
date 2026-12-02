@@ -1,0 +1,103 @@
+/* Colour roles. Categorical slots follow the validated reference palette, in fixed order:
+   1 Bx, 2 By, 3 Bz, 4 |B|, 5 azimuth, 6 elevation. Dark values are their own steps, not a flip. */
+:root {
+  color-scheme: light;
+  --bg: #f6f6f6;
+  --surface-1: #ffffff;
+  --border: #e2e2e2;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #ececec;
+  --accent: #257de0;
+  --critical: #d03b3b;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111111;
+    --surface-1: #191919;
+    --border: #2c2c2c;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #2a2a2a;
+    --accent: #338ced;
+    --critical: #eb6263;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+header, .controls, .tiles, main { padding: 0 16px; }
+header { display: flex; align-items: center; gap: 8px; padding-top: 12px; padding-bottom: 8px; }
+h1 { font-size: 18px; margin: 0 8px 0 0; }
+h2 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--text-secondary); }
+.spacer { flex: 1; }
+.status { font-size: 12px; color: var(--text-secondary); padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; }
+.status.on { color: var(--text-primary); border-color: var(--accent); }
+.status.on::before { content: '● '; color: var(--accent); }
+.status.err { color: var(--critical); border-color: var(--critical); }
+
+button, select, input {
+  font: inherit; color: inherit; background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--text-secondary); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.active { border-color: var(--critical); color: var(--critical); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-bottom: 12px; color: var(--text-secondary); }
+.controls label { display: flex; align-items: center; gap: 6px; }
+.controls input[type='range'] { padding: 0; width: 100px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; padding-bottom: 12px; }
+.tile {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 6px;
+}
+.tile .sw { width: 10px; height: 10px; border-radius: 2px; align-self: center; }
+.tile .k { color: var(--text-secondary); font-size: 12px; grid-column: 2 / 4; }
+.tile .sw + .k { grid-column: 2 / 4; }
+.tile .v { grid-column: 1 / 3; font-size: 20px; font-variant-numeric: tabular-nums; }
+.tile .u { color: var(--text-secondary); font-size: 12px; }
+
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; padding-bottom: 16px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 12px; min-width: 0; }
+.chart { min-height: 260px; }
+#vector { width: 100%; height: 300px; display: block; touch-action: none; cursor: grab; }
+#log {
+  height: 240px; overflow: auto; margin: 0 0 8px; font: 12px/1.5 ui-monospace, Consolas, monospace;
+  color: var(--text-secondary); white-space: pre-wrap;
+}
+#log .err { color: var(--critical); }
+#cmd-form { display: flex; gap: 6px; }
+#cmd { flex: 1; min-width: 0; }
+.note { margin: 0 16px 16px; color: var(--text-secondary); }
+
+/* uPlot legend in text inks */
+.uplot { font-family: inherit; }
+.u-legend { color: var(--text-primary); font-size: 12px; }
+.u-legend .u-value { font-variant-numeric: tabular-nums; }
