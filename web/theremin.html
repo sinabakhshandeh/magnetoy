@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnetic Theremin · TLE493D</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23338ced'/></svg>" />
+</head>
+<body>
+  <header>
+    <h1>Magnetic Theremin</h1>
+    <a class="nav" href="./index.html">← Sensor viewer</a>
+    <span id="status" class="status">Disconnected</span>
+    <div class="spacer"></div>
+    <button id="btn-connect" class="primary">Connect USB</button>
+    <button id="btn-demo">Demo</button>
+    <button id="btn-disconnect" hidden>Disconnect</button>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="note-box">
+      <div id="note" class="note">–</div>
+      <div class="note-sub"><span id="hz">bring a magnet close to the sensor</span></div>
+    </div>
+    <button id="btn-sound" class="big primary">▶ Start sound</button>
+    <button id="btn-rec-audio">● Record audio</button>
+  </section>
+
+  <main class="th-main">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Pitch</h2>
+        <span class="hint">No sensor? Press and drag here to play with the mouse (up/down = pitch, left/right = tone)</span>
+      </div>
+      <canvas id="roll"></canvas>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h2>Field strength |B|</h2>
+        <div class="meter" id="meter">
+          <div class="meter-fill" id="meter-fill"></div>
+          <div class="meter-mark" id="mark-min" title="Silence threshold"></div>
+          <div class="meter-mark" id="mark-max" title="Top of range"></div>
+        </div>
+        <div class="meter-scale"><span>0.1</span><span>1</span><span>10</span><span>100 mT</span></div>
+        <div class="meter-val"><span id="mag">–</span> mT</div>
+      </div>
+      <div class="panel">
+        <h2>Output</h2>
+        <canvas id="scope"></canvas>
+        <div id="scope-hint" class="hint">Press <b>Start sound</b> to hear and see the waveform.</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="th-controls">
+    <fieldset class="panel">
+      <legend>Sound</legend>
+      <label>Voice
+        <select id="sel-wave">
+          <option value="theremin">Theremin</option><option value="sine">Sine</option>
+          <option value="triangle">Triangle</option><option value="sawtooth">Saw</option><option value="square">Square</option>
+        </select>
+      </label>
+      <label>Volume <input id="rng-volume" type="range" min="0" max="1" step="0.01" value="0.7" /></label>
+      <label>Vibrato <input id="rng-vibrato" type="range" min="0" max="60" step="1" value="15" /></label>
+      <label>Reverb <input id="rng-reverb" type="range" min="0" max="1" step="0.01" value="0.25" /></label>
+      <label>Tone control
+        <select id="sel-tone">
+          <option value="rotation">Rotate magnet</option><option value="tilt">Tilt magnet</option><option value="fixed">Fixed</option>
+        </select>
+      </label>
+      <label>Tone <input id="rng-tone" type="range" min="0" max="1" step="0.01" value="0.6" /></label>
+    </fieldset>
+
+    <fieldset class="panel">
+      <legend>Pitch</legend>
+      <label>Scale <select id="sel-scale"></select></label>
+      <label>Key <select id="sel-key"></select></label>
+      <label>Lowest note <select id="sel-low"></select></label>
+      <label>Octaves <input id="num-oct" type="number" min="1" max="5" step="1" value="3" /></label>
+      <label>Glide <input id="rng-glide" type="range" min="0" max="0.4" step="0.01" value="0.05" /></label>
+      <label class="check"><input id="chk-invert" type="checkbox" /> Closer = lower</label>
+    </fieldset>
+
+    <fieldset class="panel">
+      <legend>Sensor</legend>
+      <label>Silence below <input id="num-bmin" type="number" min="0.2" max="50" step="0.1" value="1" /> mT</label>
+      <label>Top of range <input id="num-bmax" type="number" min="1" max="200" step="1" value="40" /> mT</label>
+      <button id="btn-calibrate" title="Hold the magnet as close as you will play, then click">Calibrate closest point</button>
+      <button id="btn-zero" title="Remove background field (no magnet near the sensor)">Zero</button>
+      <label>Smoothing <input id="rng-smooth" type="range" min="0" max="0.95" step="0.05" value="0.6" /></label>
+    </fieldset>
+
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Connect the kit, keep magnets away and press <b>Zero</b>.</li>
+        <li>Press <b>Start sound</b>.</li>
+        <li>Move a magnet <b>toward</b> the sensor: the pitch rises. Pull it away: silence.</li>
+        <li><b>Rotate</b> or <b>tilt</b> the magnet to change the tone.</li>
+        <li>Choose <b>Glide</b> for a classic theremin, or a scale so every position plays a clean note.</li>
+        <li>Too high too soon? Hold the magnet at your closest playing point and press <b>Calibrate</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <p id="unsupported" class="note" hidden>
+    This browser has no Web Serial support. Use Chrome or Edge on desktop to connect the kit, or play with the mouse / <b>Demo</b>.
+  </p>
+
+  <script type="module" src="/src/theremin/main.ts"></script>
+</body>
+</html>
