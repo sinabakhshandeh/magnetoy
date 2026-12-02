@@ -29,8 +29,20 @@ TLE493D ─I²C─▶ XMC1100 firmware ─USB serial (text lines)─▶ browser:
 2. In **Boards Manager**, install **"Infineon's XMC Microcontroller"**.
 3. In **Library Manager**, install **"XENSIV 3D Magnetic Sensor TLx493D"**.
 4. Install the [SEGGER J-Link software](https://www.segger.com/downloads/jlink/). The kit's on-board debugger needs it for flashing and for the COM port.
-5. Open `firmware/tle493d_stream/tle493d_stream.ino`, select the board **XMC1100 XMC2Go**, pick the port, and click Upload.
+5. Open `firmware/tle493d_stream/tle493d_stream.ino`, select the board **KIT_XMC_2GO_XMC1100_V1** (called "XMC1100 XMC2Go" in older core versions), pick the port, and click Upload.
 6. Optional: open the Serial Monitor at 115200. You should see lines like `12345,1.23,-0.45,3.21,25.1`.
+
+Uploading uses Infineon's `xmc-flasher`, which needs **Python 3 with pyserial** (`pip install pyserial`).
+After installing J-Link, re-plug the kit. The COM port should then show as **"JLink CDC UART Port"**. If it still shows as
+"USB Serial Device", run `USBDriver\InstDrivers.exe` from the J-Link install folder as administrator.
+
+Or use the command line with [arduino-cli](https://arduino.github.io/arduino-cli/):
+```bash
+arduino-cli config add board_manager.additional_urls https://github.com/Infineon/XMC-for-Arduino/releases/latest/download/package_xmc_index.json
+arduino-cli core update-index && arduino-cli core install Infineon:xmc
+arduino-cli lib install "XENSIV 3D Magnetic Sensor TLx493D"
+arduino-cli compile --upload -p COM6 --fqbn infineon:xmc:kit_xmc_2go_xmc1100_v1 firmware/tle493d_stream
+```
 
 ### 2. Run the web app
 ```bash
