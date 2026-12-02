@@ -53,6 +53,39 @@
     </div>
   </main>
 
+  <section class="panel studio" id="studio">
+    <div class="panel-head">
+      <h2>Loop studio</h2>
+      <span class="hint">Record up to 10 loops with the magnet, layer them, then arrange and export your song. Keys: <b>R</b> record next empty track · <b>P</b> play/pause</span>
+    </div>
+    <div class="transport">
+      <button id="lp-play" class="primary">▶ Play</button>
+      <button id="lp-stop">■ Stop</button>
+      <label>Tempo <input id="lp-bpm" type="number" min="40" max="220" value="100" /> BPM</label>
+      <label>Loop
+        <select id="lp-bars"><option>1</option><option selected>2</option><option>4</option><option>8</option></select> bars
+      </label>
+      <span id="lp-lock" class="hint" hidden title="All loops share one length. Clear every track to change tempo or length.">🔒 locked</span>
+      <label class="check"><input id="lp-metro" type="checkbox" checked /> Metronome</label>
+      <label class="check"><input id="lp-countin" type="checkbox" checked /> Count-in</label>
+      <label title="Shifts recordings earlier to make up for sound output + sensor delay. Raise it if your loops sound late.">Latency <input id="lp-lat" type="number" min="0" max="400" step="5" value="60" /> ms</label>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="lp-mode-loop" class="on">Loop</button><button id="lp-mode-song">Song</button>
+      </div>
+      <label>Sections <input id="lp-sections" type="number" min="1" max="16" value="8" /></label>
+      <label>Loops <input id="lp-vol" type="range" min="0" max="1.2" step="0.01" value="0.9" /></label>
+      <button id="lp-export">⤓ Export song (WAV)</button>
+    </div>
+    <div class="lp-posrow"><span id="lp-pos" class="lp-pos">Stopped</span><span id="lp-status" class="hint"></span></div>
+    <div class="progress"><div id="lp-progress"></div></div>
+    <div class="trk trk-header">
+      <span></span><span class="hint">Track</span><span></span><span></span><span></span><span class="hint">Volume</span>
+      <span class="hint">Loop</span><div class="trk-cells" id="lp-head-cells"></div><span></span><span></span>
+    </div>
+    <div id="lp-tracks"></div>
+  </section>
+
   <section class="th-controls">
     <fieldset class="panel">
       <legend>Sound</legend>

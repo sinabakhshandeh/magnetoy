@@ -9,6 +9,8 @@ import { readTheme, onThemeChange } from '../ui/theme';
 import { SCALES, NOTE_NAMES, Snapper, fieldToPosition, midiToFreq, noteName, type PitchSettings } from './mapping';
 import { Synth, type Wave } from './synth';
 import { PitchRoll, Scope } from './viz';
+import { Looper } from './looper';
+import { LooperUI } from './looper-ui';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const num = (id: string) => Number($<HTMLInputElement>(id).value);
@@ -89,6 +91,7 @@ const proc = new Processor();
 const snapper = new Snapper();
 let synth: Synth | null = null;
 let scope: Scope | null = null;
+let looper: Looper | null = null;
 let soundOn = false;
 let source: Source | null = null;
 let padActive = false;
@@ -103,10 +106,21 @@ const roll = new PitchRoll($<HTMLCanvasElement>('roll'), theme, (p) => {
   play(p.y, p.x);
 });
 
+const studio = new LooperUI(
+  $('studio'),
+  () => {
+    ensureSound(false);
+    return looper!;
+  },
+  theme,
+  () => setSound(true),
+);
+
 onThemeChange(() => {
   theme = readTheme();
   roll.setTheme(theme);
   scope?.setTheme(theme);
+  studio.setTheme(theme);
 });
 
 // ---- sound -----------------------------------------------------------------------------
@@ -116,6 +130,8 @@ function ensureSound(turnOn: boolean): void {
     synth = new Synth();
     scope = new Scope($<HTMLCanvasElement>('scope'), synth.analyser, theme);
     $('scope-hint').hidden = true;
+    looper = new Looper(synth.ctx, synth.voice, synth.mix);
+    studio.attach(looper);
     applySound(synth);
   }
   void synth.resume();
@@ -291,6 +307,7 @@ function frame(now: number): void {
   }
   roll.draw();
   scope?.draw();
+  studio.frame();
   if (now - lastText > 50) {
     lastText = now;
     $('meter-fill').style.width = `${meterPos(lastMag)}%`;

@@ -30,3 +30,48 @@ fieldset input[type='number'] { width: 70px; }
 .howto ol { margin: 0; padding-left: 18px; color: var(--text-secondary); }
 .howto li { margin-bottom: 4px; }
 
+/* ---- loop studio ---- */
+.studio { margin: 0 16px 12px; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--text-secondary); }
+.transport label { display: flex; align-items: center; gap: 6px; }
+.transport input[type='number'] { width: 64px; }
+.transport input[type='range'] { width: 90px; padding: 0; }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lp-posrow { display: flex; gap: 16px; align-items: baseline; margin: 12px 0 6px; }
+.lp-pos { font-variant-numeric: tabular-nums; font-weight: 600; }
+.progress { height: 4px; background: var(--grid); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+#lp-progress { height: 100%; width: 0; background: var(--accent); }
+
+#lp-tracks { display: grid; gap: 4px; }
+.trk {
+  display: grid; align-items: center; gap: 6px;
+  grid-template-columns: 22px minmax(90px, 140px) 76px 30px 30px 80px minmax(120px, 1fr) auto 30px 30px;
+  padding: 3px 6px; border-radius: 6px; border: 1px solid transparent;
+}
+.trk-header { padding-top: 0; padding-bottom: 0; }
+.trk button { padding: 3px 6px; }
+.trk-num { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: center; }
+.trk-name { min-width: 0; padding: 3px 6px; }
+.trk-vol { width: 100%; padding: 0; }
+.trk-m.on { background: var(--text-secondary); color: var(--surface-1); }
+.trk-s.on { background: var(--series-4); border-color: var(--series-4); color: #000; }
+.trk-wave { position: relative; height: 30px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.trk-wave canvas { display: block; width: 100%; height: 100%; }
+.trk-head { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--text-primary); opacity: 0.5; }
+.trk.empty .trk-head, .trk.empty .trk-dl { visibility: hidden; }
+.trk.muted .trk-wave { opacity: 0.35; }
+.trk.armed { border-color: var(--series-4); }
+.trk.recording { border-color: var(--critical); background: color-mix(in srgb, var(--critical) 8%, transparent); }
+.trk-rec.active { color: var(--critical); border-color: var(--critical); }
+.trk-cells { display: none; gap: 2px; grid-template-columns: repeat(var(--sections, 8), 18px); }
+.studio.song .trk-cells { display: grid; }
+.trk-cells .cell { width: 18px; height: 22px; padding: 0; border-radius: 3px; background: var(--bg); }
+.trk-cells .cell.on { background: var(--accent); border-color: var(--accent); }
+.trk.empty .trk-cells .cell.on { opacity: 0.3; }
+#lp-head-cells span { font-size: 10px; text-align: center; color: var(--text-secondary); border-radius: 3px; }
+#lp-head-cells span.cur { background: var(--accent); color: #fff; }
+@media (max-width: 1100px) { #lp-tracks, .trk-header { overflow-x: auto; } }
